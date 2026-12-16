@@ -21,7 +21,7 @@ public class CloneMarker : MonoBehaviour
     private void Start()
     {
         DoubleEnemiesMod.Log($"[{gameObject.name}] CloneMarker Start");
-        PlasmidiaFix();
+        
     }
     public void SetOriginalHealth(GameObject original, HealthManager healthManager)
     {
@@ -42,6 +42,8 @@ public class CloneMarker : MonoBehaviour
         }
 
         SongGolemFix();
+
+        PlasmidiaFix();
 
         DeleteMossBerry();
 
@@ -139,7 +141,8 @@ public class CloneMarker : MonoBehaviour
     {
         if (originalHealth.gameObject.name.Contains("Blue Angel"))
         {
-            string[] objectNames = { "barnacle_dapple_beam_set", "blue_angel_ascending_light", "blue_angel_descending_light", "BG Darkener" };
+            // Drop Plat Control clutters the scene and makes projectiles tough to see
+            string[] objectNames = { "Drop Plat Control" };
             foreach (string objectName in objectNames)
             {
                 for (int i = transform.childCount - 1; i >= 0; i--)
