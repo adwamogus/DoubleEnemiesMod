@@ -5,6 +5,15 @@ Take on twice the challenge with synchronized enemies and configurable difficult
 
 Currently the most stable and feature-rich mod of its kind.
 
+Version 0.8.0+ supports the Sea of Sorrow DLC
+
+---
+
+## Quirks
+This Mod is deeply intrusive and may break normal progression. Quitting out should resolve all softlocks present currently.
+
+Also Arenas and Bosses which have a different trigger will not sync properly. Quitting out and refighting these will resolve it as well.
+
 ---
 
 ## What It Does
@@ -54,13 +63,6 @@ Main options:
 2. Download this mod and extract the `.dll` file into your  
    `BepInEx/plugins` folder.  
 3. Launch the game and enjoy the chaos!
-
----
-
-## Difficulty Notice
-
-This mod **significantly increases difficulty** and can create extremely challenging scenarios.  
-Consider using quality-of-life or balance mods (e.g. unlimited shards) if needed.
 
 ---
 
