@@ -252,8 +252,8 @@ public class DoubleEnemiesMod : BaseUnityPlugin
 
         // Mark the original object before cloning
         CloneMarker originalCloneMarker = gameObject.AddComponent<CloneMarker>();
-
-        for(int i = 0; i < Multiplier.Value - 1; i++)
+        originalCloneMarker.SetOriginalHealth(gameObject, healthManager);
+        for (int i = 0; i < Multiplier.Value - 1; i++)
         {
             // Create clone
             var clone = GameObject.Instantiate(
@@ -264,7 +264,8 @@ public class DoubleEnemiesMod : BaseUnityPlugin
             );
             clone.name += "DECLONE";
             CloneMarker cloneMarker = clone.GetComponent<CloneMarker>();
-            cloneMarker.CopyState(gameObject, healthManager, isSharedHPEnabled, type);
+            cloneMarker.SetOriginalHealth(gameObject, healthManager);
+            cloneMarker.CopyState(isSharedHPEnabled, type);
 
             // Log clone
             Log($"[Clone] {gameObject.name} -> {clone.name} in scene {gameObject.gameObject.scene.name}");

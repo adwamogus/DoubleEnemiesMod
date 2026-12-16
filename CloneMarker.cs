@@ -20,15 +20,18 @@ public class CloneMarker : MonoBehaviour
     public Action StartBattleEvent;
     private void Start()
     {
+        DoubleEnemiesMod.Log($"[{gameObject.name}] CloneMarker Start");
         PlasmidiaFix();
     }
-    public void CopyState(GameObject original, HealthManager healthManager, bool isSharedHPEnabled, EnemyType enemyType)
+    public void SetOriginalHealth(GameObject original, HealthManager healthManager)
     {
         this.original = original;
         this.originalHealth = healthManager;
-
+    }
+    public void CopyState(bool isSharedHPEnabled, EnemyType enemyType)
+    {
         // Special case
-        if (healthManager.gameObject.name.Contains("Roachkeeper Chef Tiny"))
+        if (originalHealth.gameObject.name.Contains("Roachkeeper Chef Tiny"))
         {
             return;
         }
@@ -134,19 +137,20 @@ public class CloneMarker : MonoBehaviour
     }
     private void PlasmidiaFix()
     {
-        if (originalHealth.name.Contains("Blue Angel"))
+        if (originalHealth.gameObject.name.Contains("Blue Angel"))
         {
-            string[] objectNames = { "blue_angel_ascending_light", "blue_angel_descending_light" };
+            string[] objectNames = { "barnacle_dapple_beam_set", "blue_angel_ascending_light", "blue_angel_descending_light", "BG Darkener" };
             foreach (string objectName in objectNames)
             {
                 for (int i = transform.childCount - 1; i >= 0; i--)
                 {
                     Transform child = transform.GetChild(i);
 
-                    if (child.name == objectName)
+                    if (child.name.Contains(objectName))
                     {
                         DoubleEnemiesMod.Log($"PlasmidiaFix: Found '{objectName}'");
-                        Destroy(child.gameObject);
+                        //Destroy(child.gameObject);
+                        child.gameObject.SetActive(false);
                     }
                 }
             }
