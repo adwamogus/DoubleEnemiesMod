@@ -16,6 +16,7 @@
         "Dust_Chef",
         "Bone_18",
         "Bone_East_08_boss_beastfly",
+        "Bay_Raft",
     };
     public static readonly string[] SyncStates = new string[]
     {
