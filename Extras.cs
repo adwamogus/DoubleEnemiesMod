@@ -6,6 +6,8 @@
         "Zap Core Enemy",
         "Music Box Bell",
         "Bone Goomba Bounce Fly",
+        "Clam Air",
+        "Clam Ground",
     };
     public static readonly string[] BlacklistedScenes = new string[]
     {
@@ -40,6 +42,7 @@
         "Pointing", // signis
         "Arena Start",
         "Roar",
+        "First Emerge Pos", // Plasmalax 
     };
     public static readonly string[] ParentKeywords = new string[]
     {

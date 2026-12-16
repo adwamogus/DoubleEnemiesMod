@@ -18,7 +18,10 @@ public class CloneMarker : MonoBehaviour
     private bool startBattleTriggered = false;
 
     public Action StartBattleEvent;
-
+    private void Start()
+    {
+        PlasmidiaFix();
+    }
     public void CopyState(GameObject original, HealthManager healthManager, bool isSharedHPEnabled, EnemyType enemyType)
     {
         this.original = original;
@@ -28,6 +31,11 @@ public class CloneMarker : MonoBehaviour
         if (healthManager.gameObject.name.Contains("Roachkeeper Chef Tiny"))
         {
             return;
+        }
+
+        if (gameObject.name.Contains("Boss Scene"))
+        {
+            LogAllComponents();
         }
 
         SongGolemFix();
@@ -120,6 +128,26 @@ public class CloneMarker : MonoBehaviour
                 else
                 {
                     DoubleEnemiesMod.Log($"LastJudgeFix: Could not find '{gateName}' on {gameObject.name}");
+                }
+            }
+        }
+    }
+    private void PlasmidiaFix()
+    {
+        if (originalHealth.name.Contains("Blue Angel"))
+        {
+            string[] objectNames = { "blue_angel_ascending_light", "blue_angel_descending_light" };
+            foreach (string objectName in objectNames)
+            {
+                for (int i = transform.childCount - 1; i >= 0; i--)
+                {
+                    Transform child = transform.GetChild(i);
+
+                    if (child.name == objectName)
+                    {
+                        DoubleEnemiesMod.Log($"PlasmidiaFix: Found '{objectName}'");
+                        Destroy(child.gameObject);
+                    }
                 }
             }
         }

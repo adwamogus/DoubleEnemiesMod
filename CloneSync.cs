@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CloneSync : MonoBehaviour
 {
@@ -44,6 +45,14 @@ public class CloneSync : MonoBehaviour
                 cloneHealth.TookDamage += OnLastJudgeDamaged;
             }
         }
+
+        if (gameObject.scene.name.Contains("Bay_Island_Basement"))
+        {
+            DoubleEnemiesMod.Log("Plasmalax fix");
+            isSynced = true;
+        }
+
+        CheckSyncStatus();
     }
     private void LateUpdate()
     {
@@ -65,7 +74,13 @@ public class CloneSync : MonoBehaviour
             lastLoggedState = activeStateName;
         }
 
+        CheckSyncStatus();
+    }
+    private void CheckSyncStatus()
+    {
+        var activeStateName = originalFSM.Fsm.ActiveStateName;
         bool found = false;
+
         foreach (var state in StringLists.SyncStates)
         {
             if (state == activeStateName)
@@ -73,6 +88,7 @@ public class CloneSync : MonoBehaviour
                 found = true;
             }
         }
+
         if (!found)
         {
             isSynced = true;
